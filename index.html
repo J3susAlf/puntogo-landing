@@ -1163,7 +1163,7 @@
           </div>
           <div
             style="background:rgba(255,255,255,0.06); padding:10px 12px; border-radius:6px; margin-bottom:8px; font-size:0.8rem;">
-            <strong>Cajero:</strong> Cobro, tickets y corte ciego. <span style="color:#f87171;">(Sin acceso a
+            <strong>Cajero:</strong> Cobro, tickets y arqueo de caja. <span style="color:#f87171;">(Sin acceso a
               costos)</span>
           </div>
           <div style="background:rgba(255,255,255,0.06); padding:10px 12px; border-radius:6px; font-size:0.8rem;">
@@ -1254,10 +1254,32 @@
     </div>
   </section>
 
-  <!-- ==================== SECCIÓN DESTACADA: CONEXIÓN DELIVERY EN VIVO ==================== -->
-  <section id="delivery" class="delivery-showcase-section">
+    <!-- ==================== SECCIÓN UNIFICADA: MÓDULOS DESTACADOS (DELIVERY & PROMOCIONES) ==================== -->
+  <section id="modulos-destacados" class="unified-showcase-section delivery-theme delivery-showcase-section">
+    <!-- Anchors para navegación fluida desde el navbar y footer (#delivery y #promociones) -->
+    <span id="delivery" class="showcase-scroll-anchor"></span>
+    <span id="promociones" class="showcase-scroll-anchor"></span>
+
     <div class="container">
-      <div class="section-header">
+      <!-- Selector de Pantallas Switcher Bar -->
+      <div class="showcase-switcher-wrap">
+        <div class="showcase-switcher-pills" role="tablist" aria-label="Seleccionar pantalla de demostración">
+          <button type="button" id="btnTabDelivery" class="showcase-switch-btn active" role="tab" aria-selected="true" onclick="switchShowcaseTab('delivery')">
+            <span class="switch-icon">🛵</span>
+            <span class="switch-title">Apps Delivery (Rappi & DiDi)</span>
+            <span class="switch-badge switch-badge-delivery">En Vivo</span>
+          </button>
+          <button type="button" id="btnTabPromo" class="showcase-switch-btn" role="tab" aria-selected="false" onclick="switchShowcaseTab('promo')">
+            <span class="switch-icon">💬</span>
+            <span class="switch-title">Promociones (WhatsApp & Correo)</span>
+            <span class="switch-badge switch-badge-promo">Automatizado</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- VISTA 1: Apps Delivery (Rappi & DiDi Food) -->
+      <div id="viewDeliveryShowcase" class="showcase-tab-view active">
+        <div class="section-header">
         <div class="section-tag delivery-tag">
           <span>🛵</span>
           <span>Diferenciador Exclusivo de PuntoGo</span>
@@ -1336,7 +1358,7 @@
               <div class="perk-icon">📊</div>
               <div>
                 <strong>Corte Cuadrado</strong>
-                <p>Conciliado con tu corte ciego.</p>
+                <p>Conciliado con tu arqueo de caja.</p>
               </div>
             </div>
           </div>
@@ -1529,13 +1551,11 @@
           </div>
         </div>
       </div>
-    </div>
-  </section>
+      </div>
 
-  <!-- ==================== SECCIÓN DESTACADA: PROMOCIONES Y FIDELIZACIÓN ==================== -->
-  <section id="promociones" class="promo-showcase-section">
-    <div class="container">
-      <div class="section-header">
+      <!-- VISTA 2: Promociones y Fidelización (WhatsApp & Correo) -->
+      <div id="viewPromoShowcase" class="showcase-tab-view" style="display: none;">
+        <div class="section-header">
         <div class="section-tag promo-tag">
           <span>💬</span>
           <span>Fidelización y Recompra Inmediata</span>
@@ -1798,6 +1818,7 @@
           </div>
         </div>
       </div>
+      </div>
     </div>
   </section>
 
@@ -1929,7 +1950,7 @@
             <li class="check"><strong>Reseñas Google Maps en Ticket y WhatsApp:</strong> QR y envío (¡Incluido!)</li>
             <li class="check"><strong>Impresión de tickets térmicos</strong> (58mm / 80mm) y reimpresión</li>
             <li class="check"><strong>Ventas en espera & cuentas abiertas</strong> (Mesas y Domicilio)</li>
-            <li class="check"><strong>Corte de caja ciego</strong> y reportes de cierre de turno</li>
+            <li class="check"><strong>Arqueo de caja y cierre de turno</strong> con reporte de faltantes y sobrantes</li>
             <li class="check"><strong>Devoluciones (15/mes) y cancelaciones (5/mes)</strong></li>
             <li class="check">Hasta 2 roles de usuario (Administrador y Caja)</li>
             <li class="unsupported">Facturación electrónica SAT (Con paquete o Plan Pro)</li>
@@ -1949,7 +1970,7 @@
             </div>
             <div style="font-size: 0.74rem; color: #334155; line-height: 1.45;">
               <div>🏢 <strong>Sucursal extra:</strong> +$199 <span style="color:#16a34a; font-weight:700;">(mensual)</span></div>
-              <div>📸 <strong>Fotos HD:</strong> +$599 <span style="color:#16a34a; font-weight:700;">(único)</span> • 🛍️ <strong>Tienda:</strong> +$699 <span style="color:#16a34a; font-weight:700;">(único)</span></div>
+              <div>📸 <strong>Fotos HD:</strong> +$599 <span style="color:#16a34a; font-weight:700;">(único)</span> • 🛍️ <strong>Tienda:</strong> +$799 <span style="color:#16a34a; font-weight:700;">(único)</span></div>
               <div>🧾 <strong>Folios SAT:</strong> +$699 <span style="color:#0284c7; font-weight:700;">(año)</span> • 📱 <strong>Escáner:</strong> +$399 <span style="color:#16a34a; font-weight:700;">(único)</span></div>
             </div>
             <div style="font-size: 0.68rem; color: #0284c7; font-weight: 700;">
@@ -1976,20 +1997,18 @@
           </div>
 
           <ul class="pricing-list">
-            <li class="check">⭐ <strong>Tienda en Línea & Menú Digital</strong> (Catálogo web responsivo)</li>
-            <li class="check">⭐ <strong>Reseñas Google Maps & WhatsApp:</strong> QR y botón al cobrar</li>
-            <li class="check"><strong>Separación de Preventa y Caja Central</strong> (vendedores y cobro)</li>
-            <li class="check"><strong>Lector y escáner de código de barras</strong> (cámara o pistola láser)</li>
-            <li class="check"><strong>Impresión de tickets térmicos</strong> (58mm / 80mm) y reimpresión</li>
-            <li class="check"><strong>Cotizaciones comerciales</strong> con vigencia y venta en 1 clic</li>
-            <li class="check"><strong>Clientes & Crédito</strong> (hasta 25 clientes, límites y abonos)</li>
-            <li class="check"><strong>Promociones WhatsApp & Correo:</strong> 100 envíos/mes</li>
-            <li class="check"><strong>Pantalla de Cocina KDS en vivo</strong> (SignalR tiempo real con sonido)</li>
-            <li class="check"><strong>Hasta 100 productos</strong> con variantes, extras y recetas</li>
-            <li class="check"><strong>Facturación CFDI 4.0 SAT</strong> (25 facturas al mes incluidas)</li>
-            <li class="check">Hasta 3 bodegas / sucursales y hasta 25 proveedores</li>
-            <li class="check"><strong>Hasta 5 roles de usuario</strong> (Caja, Almacén, Gerente, etc.)</li>
-            <li class="check"><strong>Conteo Ciego</strong> en cortes y auditorías de inventario</li>
+            <li class="check">⭐ <strong>Tienda en Línea & Menú QR YA INCLUIDO</strong> (Catálogo web y pedidos WhatsApp, ahorras $799)</li>
+            <li class="check">🧾 <strong>Facturación CFDI 4.0 SAT INCLUIDA</strong> (25 facturas al mes oficiales directo en caja)</li>
+            <li class="check">📱 <strong>Lector y escáner de códigos YA INCLUIDO</strong> (cámara o pistola láser, ahorras $399)</li>
+            <li class="check">🍳 <strong>Pantalla de Cocina KDS en vivo</strong> (SignalR tiempo real con sonido y semáforo)</li>
+            <li class="check">🔀 <strong>Separación de Preventa y Caja Central</strong> (meseros toman pedido móvil y caja cobra)</li>
+            <li class="check">💳 <strong>Crédito a Clientes & Cuentas por Cobrar</strong> (hasta 25 clientes, límites y abonos)</li>
+            <li class="check">🍕 <strong>División de cuenta (Split Bill)</strong> en cobros de caja</li>
+            <li class="check">📢 <strong>Promociones WhatsApp & Correo</strong> (100 envíos/mes con plantillas)</li>
+            <li class="check">👥 <strong>Hasta 5 roles de usuario</strong> (Caja, Almacén, Cocina, Gerente, etc.)</li>
+            <li class="check">📦 <strong>Auditorías con Conteo Ciego en Inventario:</strong> Switch para ocultar existencias teóricas al contar</li>
+            <li class="check">📦 <strong>Doble Capacidad:</strong> Hasta 100 productos (con recetas y costo promedio) y 3 bodegas</li>
+            <li class="check">📄 <strong>Cotizaciones comerciales</strong> con vigencia y venta en 1 clic</li>
             <li class="unsupported">Carga y fotos HD de productos (Add-on $599 o Empresarial)</li>
             <li class="unsupported">Personal & Recursos Humanos (checador por PIN y nómina)</li>
             <li class="unsupported">Módulo de Compras & Costeo (Exclusivo Empresarial)</li>
@@ -2029,24 +2048,21 @@
           </div>
 
           <ul class="pricing-list">
+            <li class="check">🛵 <strong>EXCLUSIVO: Integración Delivery Oficial (Rappi & DiDi)</strong> ILIMITADA</li>
+            <li class="check">👔 <strong>EXCLUSIVO: Personal & Recursos Humanos</strong> (checador por PIN y nómina)</li>
+            <li class="check">📦 <strong>EXCLUSIVO: Módulo de Compras & Proveedores</strong> con costeo de insumos</li>
+            <li class="check">📸 <strong>EXCLUSIVO: Fotos HD de Productos ILIMITADAS</strong> en la nube (ahorras $599)</li>
+            <li class="check">🧾 <strong>Facturación electrónica CFDI 4.0 SAT 100% ILIMITADA</strong> (sin cobro de folios)</li>
+            <li class="check">🏢 <strong>Multi-Bodega & Sucursales ILIMITADAS</strong> (sin cobro de sucursal extra $199)</li>
+            <li class="check">👥 <strong>Usuarios, Cajeros y Roles ILIMITADOS</strong> con permisos avanzados</li>
+            <li class="check">🗃️ <strong>Catálogo de productos ILIMITADO</strong> con recetas y costo promedio</li>
             <li class="check">⭐ <strong>Tienda en Línea & E-Commerce ILIMITADO</strong> (Catálogo web y pedidos)</li>
-            <li class="check">⭐ <strong>Reseñas Google Maps con Personalización Total</strong> (INCLUIDO)</li>
-            <li class="check">📸 <strong>Galería y fotos de productos ILIMITADAS en la nube</strong></li>
-            <li class="check"><strong>Catálogo de productos ILIMITADO</strong> con recetas y extras</li>
-            <li class="check"><strong>Escaneo y códigos de barras ILIMITADO</strong> (cámara y láser)</li>
-            <li class="check"><strong>Campañas Masivas de Promociones</strong> (WhatsApp API y Correo)</li>
-            <li class="check"><strong>Personal & Recursos Humanos ILIMITADO</strong> (checador y nómina)</li>
-            <li class="check"><strong>Integración Delivery: Rappi & DiDi Food ILIMITADA</strong></li>
-            <li class="check"><strong>Facturación electrónica CFDI 4.0 SAT ILIMITADA</strong></li>
-            <li class="check"><strong>Módulo de Compras & Proveedores ILIMITADO</strong> con costeo</li>
-            <li class="check"><strong>Multi-Bodega & Sucursales ILIMITADAS</strong></li>
-            <li class="check"><strong>Traspasos entre almacenes</strong> con acuse de recibo</li>
-            <li class="check"><strong>Usuarios y Roles ILIMITADOS</strong> con permisos finos</li>
-            <li class="check"><strong>Clientes a crédito ILIMITADOS</strong> con estados de cuenta</li>
-            <li class="check"><strong>Monitor de Cocina KDS multi-estación</strong> en tiempo real</li>
-            <li class="check"><strong>Auditorías de Inventario y Conteo Ciego total</strong></li>
-            <li class="check"><strong>Importación y exportación masiva</strong> (Excel / CSV)</li>
-            <li class="check"><strong>Licencia con respaldo en la nube y soporte prioritario guiado</strong></li>
+            <li class="check">📢 <strong>Campañas Masivas de Promociones ILIMITADAS</strong> (WhatsApp API y Correo)</li>
+            <li class="check">💳 <strong>Clientes a crédito ILIMITADOS</strong> con estados de cuenta y cobranza</li>
+            <li class="check">🍳 <strong>Monitor de Cocina KDS multi-estación</strong> en tiempo real</li>
+            <li class="check">🔒 <strong>Auditorías de Inventario y Conteo Ciego total</strong></li>
+            <li class="check">📊 <strong>Importación y exportación masiva</strong> (Excel / CSV)</li>
+            <li class="check">👑 <strong>Toda la plataforma liberada sin ningún Add-on</strong></li>
           </ul>
 
           <!-- Resumen Todo Incluido para Empresarial -->
@@ -2184,7 +2200,7 @@
             </div>
             <div class="addon-card-footer">
               <div>
-                <span class="addon-price-num" style="color: #0d9488;">$699</span>
+                <span class="addon-price-num" style="color: #0d9488;">$799</span>
                 <span class="addon-price-currency"> MXN</span>
               </div>
               <span class="addon-validity-text" style="color: #64748b;">De por vida</span>
@@ -2233,10 +2249,10 @@
 
                   <div class="custom-addon-option" style="background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; transition: all 0.2s;">
                     <label style="display: flex; align-items: center; gap: 8px; margin: 0; cursor: pointer; font-size: 0.8rem; font-weight: 700; color: #0f172a; flex: 1;">
-                      <input type="checkbox" class="custom-addon-checkbox" data-price="699" data-title="Tienda en Línea & WhatsApp ($699)" checked style="width: 15px; height: 15px; accent-color: #0284c7; cursor: pointer;">
+                      <input type="checkbox" class="custom-addon-checkbox" data-price="799" data-title="Tienda en Línea & WhatsApp ($799)" checked style="width: 15px; height: 15px; accent-color: #0284c7; cursor: pointer;">
                       <span>🛍️ Tienda & WhatsApp</span>
                     </label>
-                    <span style="font-size: 0.8rem; font-weight: 800; color: #0f4c81; margin-left: 4px;">$699</span>
+                    <span style="font-size: 0.8rem; font-weight: 800; color: #0f4c81; margin-left: 4px;">$799</span>
                   </div>
 
                   <div class="custom-addon-option" style="background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; transition: all 0.2s;">
@@ -2264,7 +2280,7 @@
                     5 seleccionados
                   </span>
                   <span id="customAddonRegular" style="font-size: 0.82rem; color: #64748b; text-decoration: line-through; font-weight: 700;">
-                    Individual: $2,396 MXN
+                    Individual: $2,496 MXN
                   </span>
                 </div>
 
@@ -2275,7 +2291,7 @@
                 </div>
 
                 <div style="display: flex; align-items: baseline; justify-content: center; gap: 4px; margin-bottom: 12px;">
-                  <span id="customAddonTotal" style="font-size: 2.1rem; font-weight: 900; color: #0284c7; line-height: 1;">$2,199</span>
+                  <span id="customAddonTotal" style="font-size: 2.1rem; font-weight: 900; color: #0284c7; line-height: 1;">$2,299</span>
                   <span style="font-size: 0.95rem; font-weight: 800; color: #0284c7;">MXN</span>
                 </div>
 
@@ -2477,7 +2493,7 @@
         <div class="footer-col">
           <h4>Módulos</h4>
           <ul class="footer-links">
-            <li><a href="#como-funciona">Caja & Corte Ciego</a></li>
+            <li><a href="#como-funciona">Caja & Arqueo de Turno</a></li>
             <li><a href="#como-funciona">Tienda Online & Menú QR</a></li>
             <li><a href="#promociones">Promociones WhatsApp & Email</a></li>
             <li><a href="#delivery">Apps Delivery (Rappi & DiDi)</a></li>

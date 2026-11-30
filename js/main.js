@@ -16,6 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initPricingTableFilter();
   initDeliveryVideoPlayer();
   initPromoVideoPlayer();
+  initShowcaseSwitcher();
   initTrialRegisterModal();
   initCustomAddonsCalculator();
   initHardwareKitSelector();
@@ -1967,4 +1968,71 @@ function initHardwareKitSelector() {
   });
 
   selectSize("58mm");
+}
+
+
+/* ==========================================================================
+   SELECTOR UNIFICADO DE PANTALLAS: DELIVERY Y PROMOCIONES
+   ========================================================================== */
+function switchShowcaseTab(tab) {
+  const section = document.getElementById('modulos-destacados');
+  const btnDelivery = document.getElementById('btnTabDelivery');
+  const btnPromo = document.getElementById('btnTabPromo');
+  const viewDelivery = document.getElementById('viewDeliveryShowcase');
+  const viewPromo = document.getElementById('viewPromoShowcase');
+
+  if (!section || !btnDelivery || !btnPromo || !viewDelivery || !viewPromo) return;
+
+  if (tab === 'delivery') {
+    section.classList.remove('promo-theme', 'promo-showcase-section');
+    section.classList.add('delivery-theme', 'delivery-showcase-section');
+    btnDelivery.classList.add('active');
+    btnDelivery.setAttribute('aria-selected', 'true');
+    btnPromo.classList.remove('active');
+    btnPromo.setAttribute('aria-selected', 'false');
+    viewPromo.style.display = 'none';
+    viewPromo.classList.remove('active');
+    viewDelivery.style.display = 'block';
+    viewDelivery.classList.add('active');
+  } else {
+    section.classList.remove('delivery-theme', 'delivery-showcase-section');
+    section.classList.add('promo-theme', 'promo-showcase-section');
+    btnPromo.classList.add('active');
+    btnPromo.setAttribute('aria-selected', 'true');
+    btnDelivery.classList.remove('active');
+    btnDelivery.setAttribute('aria-selected', 'false');
+    viewDelivery.style.display = 'none';
+    viewDelivery.classList.remove('active');
+    viewPromo.style.display = 'block';
+    viewPromo.classList.add('active');
+  }
+}
+window.switchShowcaseTab = switchShowcaseTab;
+
+function initShowcaseSwitcher() {
+  document.querySelectorAll('a[href="#delivery"]').forEach((link) => {
+    link.addEventListener('click', () => {
+      switchShowcaseTab('delivery');
+    });
+  });
+
+  document.querySelectorAll('a[href="#promociones"]').forEach((link) => {
+    link.addEventListener('click', () => {
+      switchShowcaseTab('promo');
+    });
+  });
+
+  if (window.location.hash === '#promociones') {
+    switchShowcaseTab('promo');
+  } else if (window.location.hash === '#delivery') {
+    switchShowcaseTab('delivery');
+  }
+
+  window.addEventListener('hashchange', () => {
+    if (window.location.hash === '#promociones') {
+      switchShowcaseTab('promo');
+    } else if (window.location.hash === '#delivery') {
+      switchShowcaseTab('delivery');
+    }
+  });
 }
